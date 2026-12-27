@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Без вставок</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <header>
+    <img src="icons/48.png" alt="" width="32" height="32">
+    <h1>Без вставок</h1>
+    <input type="checkbox" class="switch" id="on" aria-label="Пропускать рекламу">
+  </header>
+
+  <section id="now" hidden>
+    <p id="status" role="status"></p>
+    <ul id="list"></ul>
+    <button id="redo" class="plain">Проверить ролик через ИИ заново</button>
+  </section>
+
+  <form id="keyform">
+    <label for="key">Ключ Gemini</label>
+    <div class="row">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь ключ">
+      <button>Сохранить</button>
+    </div>
+    <p id="keymsg" role="status"></p>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Получить бесплатный ключ в Google AI Studio</a>
+  </form>
+
+  <label class="opt"><span>Реклама самого YouTube<small>Без звука, в 16 раз быстрее, «Пропустить» нажимается сразу</small></span><input type="checkbox" class="switch" id="ytads"></label>
+  <label class="opt"><span>Самореклама автора<small>Мерч, свои курсы, просьбы подписаться</small></span><input type="checkbox" class="switch" id="selfpromo"></label>
+  <label class="opt"><span>Сначала база зрителей<small>SponsorBlock: сразу и без расхода лимита ИИ</small></span><input type="checkbox" class="switch" id="community"></label>
+
+  <footer id="stats"></footer>
+</main>
+<script src="popup.js" type="module"></script>
+</html>

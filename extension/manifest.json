@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Без вставок",
+  "version": "1.1.0",
+  "description": "ИИ находит в роликах YouTube рекламу от автора, плеер её пропускает. Рекламу самого YouTube тоже проматывает.",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "icons/16.png", "48": "icons/48.png" } },
+  "options_ui": { "page": "popup.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "debugger"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://sponsor.ajay.app/*"
+  ],
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_end" }
+  ]
+}

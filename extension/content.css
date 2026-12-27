@@ -1,0 +1,12 @@
+.bv-marks { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.bv-marks i { position: absolute; top: 0; bottom: 0; min-width: 2px; background: #ffc400; border-radius: 2px; opacity: .9; }
+.bv-toast {
+  position: absolute; right: 16px; bottom: 84px; z-index: 70; display: flex; align-items: center; gap: 12px;
+  max-width: calc(100% - 32px); box-sizing: border-box; padding: 10px 12px 10px 16px; border-radius: 12px;
+  background: rgba(20, 20, 22, .92); color: #fff; font: 500 14px/20px Roboto, "Segoe UI", sans-serif; animation: bv-in .2s ease-out;
+}
+.bv-toast button { flex: none; border: 0; border-radius: 8px; padding: 6px 12px; background: #ffc400; color: #1a1400; font: inherit; cursor: pointer; }
+.bv-toast button:hover { background: #ffd54a; }
+.bv-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@keyframes bv-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .bv-toast { animation: none; } }
